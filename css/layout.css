@@ -1,0 +1,18 @@
+/* Contenedor principal y cambio entre pantalla de juego y fin de partida */
+.app {
+  position: relative; z-index: 1;
+  height: 100vh; height: 100dvh; overflow: hidden;
+  max-width: 440px; margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.8vh, 18px);
+}
+
+.play, .over {
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(6px, 1.5vh, 14px); flex: 1; min-height: 0; width: 100%;
+}
+.over { display: none; }
+.ended .play { display: none; }
+.ended .over { display: flex; }
+
+.spacer { flex: 1; }

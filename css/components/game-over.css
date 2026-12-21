@@ -1,0 +1,3 @@
+/* Pantalla de fin de partida */
+.end-title { margin: 24px 0 0; font-family: Cinzel, serif; font-size: 38px; font-weight: 900; color: var(--gold); text-align: center; }
+.end-sub { margin: 0; font-size: 16px; color: var(--muted); text-align: center; }

@@ -1,0 +1,11 @@
+/* Zona del dado 3D y texto de pista */
+.dice {
+  position: relative; width: 100%; flex: 1; min-height: 0; margin-top: 0; padding: 0;
+  background: none; border: 0; border-radius: 20px; display: block;
+}
+.dice.done { cursor: default; }
+.dice canvas { display: block; width: 100%; height: 100%; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 15px; }
+
+.hint { margin: 0; font-size: 16px; color: var(--muted); min-height: 1.4em; text-align: center; }
+.hint strong { color: var(--gold); }

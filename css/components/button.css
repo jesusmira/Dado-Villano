@@ -1,0 +1,6 @@
+/* Botón principal (siguiente turno, nueva partida, aceptar destino) */
+.main-btn {
+  flex-shrink: 0; width: 100%; min-height: 52px; font-size: 18px; font-weight: 700;
+  background: var(--purple); color: #fff; border: 2px solid var(--gold); border-radius: 12px;
+}
+.main-btn:disabled { opacity: .5; cursor: default; }

@@ -1,0 +1,28 @@
+/* Variables de tema y estilos globales */
+:root {
+  --bg: #1A1324;
+  --fg: #F3EAD8;
+  --muted: #E2D8EE;
+  --track: #2B2038;
+  --gold: #E8B54A;
+  --gold-dark: #8A6420;
+  --purple: #6B3FB0;
+  --pip: #3B1F5C;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #120C1C;
+  color: var(--fg);
+  font-family: Inter, sans-serif;
+}
+
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } }

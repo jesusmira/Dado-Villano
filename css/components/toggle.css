@@ -1,0 +1,8 @@
+/* Selector de dificultad */
+.toggle { display: flex; gap: 6px; background: rgba(26,19,36,.75); padding: 6px; border-radius: 999px; }
+.toggle button {
+  border: 0; border-radius: 999px; padding: 0 22px; min-height: 44px;
+  font-size: 15px; font-weight: 700; background: transparent; color: #D3C6E0;
+  transition: background .2s, color .2s;
+}
+.toggle button[aria-pressed="true"] { background: var(--gold); color: var(--bg); }

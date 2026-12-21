@@ -1,0 +1,12 @@
+/* Turno actual y contador grande */
+.turn { margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.count {
+  margin: 4px 0 0; font-family: Cinzel, serif; font-weight: 900;
+  font-size: min(30vw, 15vh, 136px); line-height: 1; color: var(--gold); text-align: center;
+  transition: transform .25s;
+}
+.count.bump { transform: scale(.88); }
+
+@media (prefers-reduced-motion: reduce) {
+  .count { transition: none; }
+}
