@@ -1,14 +1,20 @@
 // Configuración central de la app: reglas del juego, ajustes del dado 3D y claves de guardado.
 
-/** Modos de dificultad: turnos con los que empieza el contador. */
-export const MODES = {
-  facil: { label: 'Fácil', start: 20 },
-  dificil: { label: 'Difícil', start: 15 },
+/** Dificultad de turnos: con cuántos turnos empieza el contador. */
+export const TURN_MODES = {
+  facil: { label: 'Fácil', turns: 20 },
+  dificil: { label: 'Difícil', turns: 15 },
 };
-export const DEFAULT_MODE = 'facil';
 
-/** A partir de este valor del dado aparece el modal «¡Haz destino ahora!». */
-export const FATE_MIN_ROLL = 4;
+/** Dificultad de destino: a partir de qué valor del dado hay que «hacer destino». */
+export const FATE_MODES = {
+  facil: { label: 'Fácil', minRoll: 5 },
+  dificil: { label: 'Difícil', minRoll: 4 },
+};
+
+/** Opciones elegidas por defecto la primera vez que se abre la app. */
+export const DEFAULT_SETTINGS = { turns: 'facil', fate: 'facil' };
+
 /** Pausa (ms) entre que el dado se para y se abre el modal. */
 export const FATE_DELAY_MS = 350;
 /** Duración (ms) de la animación del contador al pasar turno. */
@@ -17,6 +23,7 @@ export const COUNTER_BUMP_MS = 180;
 /** Claves de localStorage. No las cambies o se perderá lo guardado en los móviles. */
 export const STORAGE_KEYS = {
   phraseDeck: 'villano-frases-v1',
+  settings: 'villano-ajustes-v1',
 };
 
 /** Capas de humo del fondo (textura generada por código). */

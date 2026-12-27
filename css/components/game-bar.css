@@ -1,0 +1,42 @@
+/* Barra superior durante la partida: desplegable de dificultad y botón de abandonar */
+.game-bar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 100%; }
+
+/* Estilo común de los dos controles: sin fondo ni borde, solo texto e icono */
+.difficulty summary,
+.abandon {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; border-radius: 10px;
+  font-size: 14px; font-weight: 700; color: var(--fg);
+  background: none; border: 0;
+  text-shadow: 0 1px 6px rgba(10,6,16,.8);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.difficulty summary:focus-visible,
+.abandon:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Desplegable de dificultad */
+.difficulty { position: relative; }
+.difficulty summary { gap: 4px; padding: 0 6px 0 8px; list-style: none; user-select: none; }
+.difficulty summary::-webkit-details-marker { display: none; }
+.difficulty summary svg { width: 16px; height: 16px; color: var(--gold); transition: transform .2s; }
+.difficulty[open] summary svg { transform: rotate(180deg); }
+
+.difficulty-panel {
+  position: absolute; top: calc(100% + 8px); right: 0; margin: 0;
+  min-width: 220px; padding: 12px 14px;
+  background: #241A33; border: 1.5px solid var(--gold); border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.55);
+  display: grid; gap: 10px; animation: fade .15s ease-out;
+}
+.difficulty-panel div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.difficulty-panel dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.difficulty-panel dd { margin: 0; font-size: 15px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+/* Botón de abandonar: solo icono */
+.abandon { width: 44px; padding: 0; }
+.abandon svg { width: 22px; height: 22px; color: var(--gold); filter: drop-shadow(0 1px 4px rgba(10,6,16,.8)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .difficulty summary svg { transition: none; }
+  .difficulty-panel { animation: none; }
+}

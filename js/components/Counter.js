@@ -5,7 +5,7 @@ import { TEXTS } from '../data/texts.js';
 
 export function createCounter() {
   const root = el(`
-    <div>
+    <div class="scoreboard">
       <p class="turn"></p>
       <h1 class="count" aria-live="polite"></h1>
     </div>`);

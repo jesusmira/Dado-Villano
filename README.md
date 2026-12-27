@@ -1,7 +1,7 @@
 # Villano · Contador y dado
 
-App web instalable (PWA) para jugar en solitario: contador de turnos (Fácil 20 / Difícil 15),
-dado 3D con física (Three.js + cannon-es) y aviso de «¡Haz destino ahora!» al sacar 4, 5 o 6.
+App web instalable (PWA) para jugar en solitario: contador de turnos (Fácil 20 / Difícil 15), destino (Fácil: 5–6 / Difícil: 4–6),
+dado 3D con física (Three.js + cannon-es) y aviso de «¡Haz destino ahora!» según la dificultad de destino elegida.
 
 No necesita compilar ni instalar nada: son archivos estáticos.
 Todo va incluido (librerías, fuentes e iconos), así que funciona sin conexión una vez abierta.
@@ -55,9 +55,11 @@ js/
   data/texts.js         Textos de la interfaz
   game/game.js          Reglas del juego (sin DOM)
   game/phraseDeck.js    Baraja de frases sin repetir, guardada en localStorage
+  game/settings.js      Recuerda la última dificultad elegida
   dice/                 Dado 3D: escena Three.js, física cannon-es, caras y texturas
-  components/           Fondo, selector de dificultad, contador, panel de juego,
-                        fin de partida y modal de destino
+  components/           Pantalla de inicio (dificultad de turnos y destino), barra de
+                        partida (desplegable de dificultad y botón de salir), contador, panel de juego,
+                        fin de partida, modal de destino y diálogo de confirmación
   effects/              Textura de humo generada por código
   utils/                Ayudas de DOM, azar y almacenamiento
   pwa/                  Registro del service worker

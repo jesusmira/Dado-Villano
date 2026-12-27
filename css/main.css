@@ -4,8 +4,11 @@
 @import url("./components/background.css");
 @import url("./layout.css");
 @import url("./components/toggle.css");
+@import url("./components/setup.css");
+@import url("./components/game-bar.css");
 @import url("./components/counter.css");
 @import url("./components/play-panel.css");
 @import url("./components/button.css");
 @import url("./components/game-over.css");
 @import url("./components/fate-modal.css");
+@import url("./components/confirm-dialog.css");
