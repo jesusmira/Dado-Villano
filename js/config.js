@@ -27,11 +27,16 @@ export const SMOKE_LAYERS = [
 
 /** Ajustes del dado 3D y su física. */
 export const DICE = {
-  size: 1.65,
+  size: 1.4, // más pequeño = más espacio para rebotar (sobre todo en móvil)
   cornerRadius: 0.16, // proporción del tamaño
   maxPixelRatio: 2,
 
-  camera: { fov: 32, position: [0, 11, 6] },
+  // Más lejos = dado más pequeño en pantalla pero más mesa para rebotar
+  camera: { fov: 32, position: [0, 13.75, 7.5] },
+
+  /** Paredes invisibles: hueco hasta el borde de la pantalla (proporción del dado)
+   *  y hasta dónde llegan arriba/abajo (1 = borde exacto del área del dado). */
+  walls: { margin: 0.1, verticalReach: 0.97 },
   colors: { faceLight: '#E8323F', faceDark: '#A80F1C', pip: '#FFFFFF', rim: 0xE8B54A },
 
   physics: {

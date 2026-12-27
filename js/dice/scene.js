@@ -32,7 +32,8 @@ function addLights(scene) {
   sun.position.set(3, 10, 4);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
-  Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 });
+  // Cubre toda la mesa visible para que la sombra no se corte en los bordes
+  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7 });
   scene.add(sun);
 
   const rim = new THREE.PointLight(DICE.colors.rim, 18, 20);
@@ -68,10 +69,11 @@ export function visibleBounds(camera, size) {
     ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -h), p);
     return p;
   };
-  const m = size * 0.55;
+  const m = size * DICE.walls.margin;
+  const edge = DICE.walls.verticalReach;
   return {
     x: Math.min(Math.abs(hitPlane(-1, -1, size).x), Math.abs(hitPlane(1, -1, size).x)) - m,
-    zb: hitPlane(0, 0.92, size).z + m,
-    zf: hitPlane(0, -0.92, size).z - m,
+    zb: hitPlane(0, edge, size).z + m,
+    zf: hitPlane(0, -edge, size).z - m,
   };
 }

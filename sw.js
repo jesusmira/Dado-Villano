@@ -1,7 +1,7 @@
 // Guarda todos los archivos para que la app funcione sin conexión.
 // Cambia VERSION cada vez que subas cambios para que los móviles se actualicen.
 // Si añades un archivo nuevo (CSS, JS…), añádelo también a FILES.
-const VERSION = 'villano-v3';
+const VERSION = 'villano-v6';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
 
