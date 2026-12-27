@@ -23,9 +23,11 @@ export const TEXTS = {
   turnsDetail: (mode) => `${mode.label} · ${mode.turns} turnos`,
   fateDetail: (mode) => `${mode.label} · ${listOr(fateRolls(mode.minRoll))}`,
   abandonAria: 'Abandonar partida',
+  soundOn: 'Silenciar sonido',
+  soundOff: 'Activar sonido',
 
   // Juego
-  turn: (n) => 'Turno ' + n,
+  remaining: (n) => n === 1 ? 'turno restante' : 'turnos restantes',
   loadingDice: 'Cargando dado…',
   diceAriaLabel: 'Tirar dado',
   hintIdle: 'Toca el dado para tirar',
@@ -36,6 +38,10 @@ export const TEXTS = {
   // Fin de partida
   gameOverTitle: 'Fin de partida',
   gameOverSub: 'El contador ha llegado a cero',
+  summaryRolls: 'Tiradas',
+  summaryFates: 'Destinos del dado',
+  summaryTurns: 'Turnos',
+  summaryFate: 'Destino',
   restart: 'Nueva partida',
 
   // Modal de destino

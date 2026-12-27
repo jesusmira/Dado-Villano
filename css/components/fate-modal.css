@@ -14,3 +14,14 @@
 @media (prefers-reduced-motion: reduce) {
   .modal.open, .card { animation: none; }
 }
+
+/* Variante carmesí del modal de destino */
+.modal.fate { background: radial-gradient(120% 90% at 50% 50%, rgba(60,4,14,.72), rgba(12,2,6,.9)); }
+.modal.fate .card {
+  background: linear-gradient(180deg, #3A1020 0%, #1E0A14 100%);
+  border-color: #D3283A;
+  box-shadow: 0 0 0 1px rgba(255,80,90,.15), 0 0 40px rgba(211,40,58,.45), 0 20px 60px rgba(0,0,0,.7);
+}
+.modal.fate .card .roll { color: #F2B8BE; }
+.modal.fate .card h2 { color: #FF4B5A; text-shadow: 0 0 18px rgba(255,40,60,.55); }
+.modal.fate .main-btn { background: #A3182A; border-color: var(--gold); }

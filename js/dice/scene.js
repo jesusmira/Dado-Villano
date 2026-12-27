@@ -1,9 +1,10 @@
-// Escena Three.js: renderizador, cámara, luces, suelo y malla del dado.
+// Escena Three.js: renderizador, cámara, luces, suelo, círculo mágico y malla del dado.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { DICE } from '../config.js';
 import { FACE_VALUES } from './faces.js';
 import { faceTexture } from './faceTextures.js';
+import { createMagicCircle } from './magicCircle.js';
 
 export function createScene() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -16,13 +17,16 @@ export function createScene() {
   camera.position.set(...DICE.camera.position);
   camera.lookAt(0, 0, 0);
 
-  addLights(scene);
+  const rim = addLights(scene);
   addFloor(scene);
+
+  const circle = createMagicCircle();
+  scene.add(circle);
 
   const dieMesh = createDieMesh();
   scene.add(dieMesh);
 
-  return { renderer, scene, camera, dieMesh };
+  return { renderer, scene, camera, dieMesh, rim, circle };
 }
 
 function addLights(scene) {
@@ -39,6 +43,7 @@ function addLights(scene) {
   const rim = new THREE.PointLight(DICE.colors.rim, 18, 20);
   rim.position.set(-4, 3, -2);
   scene.add(rim);
+  return rim;
 }
 
 function addFloor(scene) {

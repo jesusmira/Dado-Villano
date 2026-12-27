@@ -1,33 +1,41 @@
 // Controlador de la app: monta los componentes y conecta la interfaz con las reglas del juego.
 //
-// Fases:  setup (elegir dificultad) → playing (partida) → over (contador a cero)
+// Fases:  setup (elegir dificultad, dado girando) → playing (partida) → over (resumen)
 //         «Abandonar» y «Nueva partida» vuelven a setup.
 import { FATE_DELAY_MS } from './config.js';
 import { TEXTS } from './data/texts.js';
+import { FRASES_FINALES } from './data/frases.js';
 import * as Game from './game/game.js';
 import { loadSettings, saveSettings } from './game/settings.js';
 import { nextPhrase } from './game/phraseDeck.js';
 import { createDice3D } from './dice/Dice3D.js';
+import { diceHit, fateSting } from './audio/sfx.js';
 import { createSetupScreen } from './components/SetupScreen.js';
 import { createGameBar } from './components/GameBar.js';
 import { createCounter } from './components/Counter.js';
+import { createDiceStage } from './components/DiceStage.js';
 import { createPlayPanel } from './components/PlayPanel.js';
 import { createGameOver } from './components/GameOver.js';
 import { createFateModal } from './components/FateModal.js';
+import { createFateEffects } from './components/FateEffects.js';
 import { createConfirmDialog } from './components/ConfirmDialog.js';
+
+const pickRandom = (list) => list[Math.floor(Math.random() * list.length)];
 
 export function createApp(mountPoint) {
   let phase = 'setup';
   let state = null;
   let fateTimer = null;
+  let fatePending = false; // entre el resultado y cerrar el modal de destino
 
   // ---------- Componentes ----------
   const setup = createSetupScreen({ initial: loadSettings(), onStart: startGame });
   const gameBar = createGameBar({ onAbandon: () => abandonDialog.open() });
   const counter = createCounter();
-  const play = createPlayPanel({ onRoll: roll, onNext: next });
+  const stage = createDiceStage({ onRoll: roll });
+  const play = createPlayPanel({ onNext: next });
   const gameOver = createGameOver({ onRestart: showSetup });
-  const fateModal = createFateModal({ onClose: () => play.focusNext() });
+  const fateModal = createFateModal({ onClose: endFate });
   const abandonDialog = createConfirmDialog({
     title: TEXTS.abandonTitle,
     text: TEXTS.abandonText,
@@ -39,19 +47,41 @@ export function createApp(mountPoint) {
 
   const appEl = document.createElement('main');
   appEl.className = 'app';
-  appEl.append(gameBar.el, counter.el, setup.el, play.el, gameOver.el);
-  mountPoint.append(appEl, fateModal.el, abandonDialog.el);
+  appEl.append(gameBar.el, counter.el, setup.titleEl, stage.el, setup.el, play.el, gameOver.el);
+  const fx = createFateEffects(appEl);
+  mountPoint.append(appEl, fx.el, fateModal.el, abandonDialog.el);
 
-  const dice = createDice3D(play.diceEl);
-  play.clearLoading();
+  const dice = createDice3D(stage.el, { onImpact: diceHit });
+  stage.clearLoading();
 
   // ---------- Render ----------
   function render() {
     appEl.dataset.phase = phase === 'playing' && Game.isOver(state) ? 'over' : phase;
+    stage.update(phase === 'playing' ? { interactive: true, ...state } : { interactive: false });
     if (!state) return;
     gameBar.update(state.settings);
     counter.update(state);
-    play.update(state);
+    play.update({ rolling: state.rolling || fatePending });
+  }
+
+  // ---------- Destino ----------
+  /** Brillo rojo, temblor, vibración y sonido; después, el modal con la frase. */
+  function startFate(value) {
+    fatePending = true;
+    render();
+    dice.setGlow(true);
+    fx.trigger();
+    fateSting();
+    fateTimer = setTimeout(() => fateModal.show(value, nextPhrase()), FATE_DELAY_MS);
+  }
+
+  function endFate() {
+    fatePending = false;
+    clearTimeout(fateTimer);
+    dice.setGlow(false);
+    fx.clear();
+    render();
+    play.focusNext();
   }
 
   // ---------- Acciones ----------
@@ -59,11 +89,16 @@ export function createApp(mountPoint) {
   function showSetup() {
     dice.cancel();
     clearTimeout(fateTimer);
+    fatePending = false;
+    dice.setGlow(false);
+    fx.clear();
     fateModal.hide();
     abandonDialog.hide();
     gameBar.closeMenu();
+    dice.setMode('showcase');
     phase = 'setup';
     render();
+    requestAnimationFrame(dice.resize);
     setup.focus();
   }
 
@@ -72,10 +107,11 @@ export function createApp(mountPoint) {
     saveSettings(settings);
     state = Game.createGame(settings);
     phase = 'playing';
+    dice.setMode('play');
     dice.showValue(1);
     play.setHint(TEXTS.hintIdle);
     render();
-    // La zona del dado estaba oculta: recalcula su tamaño ahora que se ve
+    // El tamaño de la zona del dado cambia entre fases: recalcula
     requestAnimationFrame(dice.resize);
   }
 
@@ -85,21 +121,20 @@ export function createApp(mountPoint) {
     play.setHint(TEXTS.hintRolling);
     render();
     dice.throwDie((value) => {
-      Game.finishRoll(state);
+      const fate = Game.finishRoll(state, value);
       play.setRolled(value);
       render();
-      if (Game.triggersFate(state, value)) {
-        fateTimer = setTimeout(() => fateModal.show(value, nextPhrase()), FATE_DELAY_MS);
-      }
+      if (fate) startFate(value);
     });
   }
 
   function next() {
-    if (phase !== 'playing' || !Game.canAdvance(state)) return;
+    if (phase !== 'playing' || fatePending || !Game.canAdvance(state)) return;
     Game.advanceTurn(state);
     play.setHint(TEXTS.hintIdle);
     counter.bump();
     render();
+    if (Game.isOver(state)) gameOver.show(state, pickRandom(FRASES_FINALES));
   }
 
   return {

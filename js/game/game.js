@@ -12,6 +12,8 @@ export function createGame(settings) {
     turn: 1,
     rolled: false,
     rolling: false,
+    rolls: 0, // tiradas hechas (para el resumen final)
+    fates: 0, // tiradas que obligaron a hacer destino
   };
 }
 
@@ -26,9 +28,14 @@ export function startRoll(s) {
   s.rolling = true;
 }
 
-export function finishRoll(s) {
+/** Registra el resultado de la tirada. Devuelve true si obliga a hacer destino. */
+export function finishRoll(s, value) {
   s.rolling = false;
   s.rolled = true;
+  s.rolls++;
+  const fate = triggersFate(s, value);
+  if (fate) s.fates++;
+  return fate;
 }
 
 /** Pasa al siguiente turno: el contador baja uno y se puede volver a tirar. */

@@ -1,0 +1,21 @@
+/* Efectos al hacer destino: viñeta roja que late y temblor de pantalla */
+.danger-vignette {
+  position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: 0;
+  background: radial-gradient(85% 70% at 50% 50%, transparent 35%, rgba(160,10,25,.55) 80%, rgba(70,0,10,.9) 100%);
+  transition: opacity .6s ease-out;
+}
+.danger-vignette.on { opacity: 1; transition: opacity .15s ease-in; animation: danger-pulse 1.2s ease-in-out .2s infinite alternate; }
+@keyframes danger-pulse { from { opacity: 1; } to { opacity: .65; } }
+
+.app.shake { animation: shake .5s cubic-bezier(.36,.07,.19,.97); }
+@keyframes shake {
+  10%, 90% { transform: translate3d(-2px, 1px, 0); }
+  20%, 80% { transform: translate3d(4px, -2px, 0); }
+  30%, 50%, 70% { transform: translate3d(-7px, 2px, 0); }
+  40%, 60% { transform: translate3d(7px, -1px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .danger-vignette.on { animation: none; }
+  .app.shake { animation: none; }
+}

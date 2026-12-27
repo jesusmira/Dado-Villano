@@ -15,15 +15,21 @@ export const FATE_MODES = {
 /** Opciones elegidas por defecto la primera vez que se abre la app. */
 export const DEFAULT_SETTINGS = { turns: 'facil', fate: 'facil' };
 
-/** Pausa (ms) entre que el dado se para y se abre el modal. */
-export const FATE_DELAY_MS = 350;
+/** Pausa (ms) entre que el dado se para y se abre el modal: deja ver el brillo rojo y el temblor. */
+export const FATE_DELAY_MS = 800;
+/** Patrón de vibración al hacer destino (ms vibrando / parado / vibrando). Solo Android. */
+export const FATE_VIBRATION = [90, 50, 180];
 /** Duración (ms) de la animación del contador al pasar turno. */
 export const COUNTER_BUMP_MS = 180;
+
+/** Volumen general de los efectos de sonido (0–1). */
+export const SOUND_VOLUME = 0.9;
 
 /** Claves de localStorage. No las cambies o se perderá lo guardado en los móviles. */
 export const STORAGE_KEYS = {
   phraseDeck: 'villano-frases-v1',
   settings: 'villano-ajustes-v1',
+  sound: 'villano-sonido-v1',
 };
 
 /** Capas de humo del fondo (textura generada por código). */
@@ -44,7 +50,10 @@ export const DICE = {
   /** Paredes invisibles: hueco hasta el borde de la pantalla (proporción del dado)
    *  y hasta dónde llegan arriba/abajo (1 = borde exacto del área del dado). */
   walls: { margin: 0.1, verticalReach: 0.97 },
-  colors: { faceLight: '#E8323F', faceDark: '#A80F1C', pip: '#FFFFFF', rim: 0xE8B54A },
+  colors: { faceLight: '#E8323F', faceDark: '#A80F1C', pip: '#FFFFFF', rim: 0xE8B54A, circle: 0xE8B54A, danger: 0xFF2433 },
+
+  /** Pantalla de inicio: el dado flota girando despacio, algo más grande. */
+  showcase: { scale: 1.35, height: 1.1, spin: [0.45, 0.7, 0.25] },
 
   physics: {
     gravity: -26,

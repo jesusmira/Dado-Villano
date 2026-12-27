@@ -4,10 +4,11 @@ import { TURN_MODES, FATE_MODES } from '../config.js';
 import { TEXTS } from '../data/texts.js';
 import { createOptionToggle } from './OptionToggle.js';
 
+// El título va aparte (titleEl) para que el dado girando quede entre el título y las opciones.
 export function createSetupScreen({ initial, onStart }) {
+  const titleEl = el(`<h2 class="setup-title">${TEXTS.setupTitle}</h2>`);
   const root = el(`
     <section class="setup">
-      <h2 class="setup-title">${TEXTS.setupTitle}</h2>
       <div class="option" data-key="turns">
         <p class="option-label">${TEXTS.turnsLabel}</p>
         <div data-slot></div>
@@ -18,7 +19,6 @@ export function createSetupScreen({ initial, onStart }) {
         <div data-slot></div>
         <p class="option-help"></p>
       </div>
-      <div class="spacer"></div>
       <button type="button" class="main-btn">${TEXTS.start}</button>
     </section>`);
 
@@ -48,6 +48,7 @@ export function createSetupScreen({ initial, onStart }) {
     onStart({ turns: toggles.turns.value, fate: toggles.fate.value }));
 
   return {
+    titleEl,
     el: root,
     focus() { startBtn.focus(); },
   };

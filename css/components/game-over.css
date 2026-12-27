@@ -1,3 +1,17 @@
-/* Pantalla de fin de partida */
-.end-title { margin: 24px 0 0; font-family: Cinzel, serif; font-size: 38px; font-weight: 900; color: var(--gold); text-align: center; }
+/* Pantalla de fin de partida con resumen */
+.end-title { margin: clamp(8px, 4vh, 40px) 0 0; font-family: Cinzel, serif; font-size: 38px; font-weight: 900; color: var(--gold); text-align: center; }
 .end-sub { margin: 0; font-size: 16px; color: var(--muted); text-align: center; }
+
+.summary {
+  width: 100%; margin: clamp(8px, 2vh, 20px) 0 0; padding: 14px 18px;
+  display: grid; gap: 10px;
+  background: rgba(26,19,36,.75); border: 1.5px solid rgba(232,181,74,.45); border-radius: 16px;
+}
+.summary div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.summary dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.summary dd { margin: 0; font-size: 16px; font-weight: 700; color: var(--gold); text-align: right; }
+
+.end-quote {
+  margin: clamp(8px, 2vh, 20px) 8px 0; font-size: 17px; line-height: 1.45;
+  font-style: italic; color: var(--fg); text-align: center;
+}

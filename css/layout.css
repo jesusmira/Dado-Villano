@@ -1,4 +1,4 @@
-/* Contenedor principal y cambio entre pantalla de juego y fin de partida */
+/* Contenedor principal y qué se ve en cada fase */
 .app {
   position: relative; z-index: 1;
   height: 100vh; height: 100dvh; overflow: hidden;
@@ -7,14 +7,23 @@
   display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.8vh, 18px);
 }
 
-.setup, .play, .over {
+/* Bloques bajo el dado: solo ocupan lo que necesitan (el dado se queda el resto) */
+.setup, .play {
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(6px, 1.5vh, 14px); flex-shrink: 0; width: 100%;
+}
+/* Fin de partida: ocupa toda la altura libre */
+.over {
   display: flex; flex-direction: column; align-items: center;
   gap: clamp(6px, 1.5vh, 14px); flex: 1; min-height: 0; width: 100%;
 }
 
-/* Qué se ve en cada fase (data-phase lo pone js/app.js) */
-.app[data-phase="setup"] :is(.game-bar, .scoreboard, .play, .over),
-.app[data-phase="playing"] :is(.setup, .over),
-.app[data-phase="over"] :is(.setup, .play, .abandon) { display: none; }
+/* Qué se ve en cada fase (data-phase lo pone js/app.js)
+   setup   → título, dado girando, opciones (en la barra solo el sonido)
+   playing → barra completa, contador, dado, controles
+   over    → resumen (en la barra solo el sonido) */
+.app[data-phase="setup"] :is(.scoreboard, .play, .over, .difficulty, .abandon),
+.app[data-phase="playing"] :is(.setup-title, .setup, .over),
+.app[data-phase="over"] :is(.scoreboard, .dice, .play, .setup-title, .setup, .difficulty, .abandon) { display: none; }
 
 .spacer { flex: 1; }

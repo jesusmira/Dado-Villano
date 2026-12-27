@@ -56,10 +56,13 @@ js/
   game/game.js          Reglas del juego (sin DOM)
   game/phraseDeck.js    Baraja de frases sin repetir, guardada en localStorage
   game/settings.js      Recuerda la última dificultad elegida
-  dice/                 Dado 3D: escena Three.js, física cannon-es, caras y texturas
-  components/           Pantalla de inicio (dificultad de turnos y destino), barra de
-                        partida (desplegable de dificultad y botón de salir), contador, panel de juego,
-                        fin de partida, modal de destino y diálogo de confirmación
+  dice/                 Dado 3D: escena Three.js, física cannon-es, caras, texturas
+                        y círculo mágico bajo el dado
+  audio/                Sonidos generados por código (golpes del dado y destino)
+  components/           Pantalla de inicio (dificultad de turnos y destino), barra
+                        superior (sonido, desplegable de dificultad y botón de salir),
+                        contador, zona del dado, controles de juego, fin de partida
+                        con resumen, modal y efectos de destino, diálogo de confirmación
   effects/              Textura de humo generada por código
   utils/                Ayudas de DOM, azar y almacenamiento
   pwa/                  Registro del service worker

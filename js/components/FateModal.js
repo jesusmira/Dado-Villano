@@ -4,7 +4,7 @@ import { TEXTS } from '../data/texts.js';
 
 export function createFateModal({ onClose }) {
   const root = el(`
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fateTitle" aria-describedby="fateQuote">
+    <div class="modal fate" role="dialog" aria-modal="true" aria-labelledby="fateTitle" aria-describedby="fateQuote">
       <div class="card">
         <p class="roll"></p>
         <h2 id="fateTitle">${TEXTS.fateTitle}</h2>

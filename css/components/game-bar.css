@@ -1,9 +1,9 @@
-/* Barra superior durante la partida: desplegable de dificultad y botón de abandonar */
+/* Barra superior: sonido, desplegable de dificultad y botón de abandonar */
 .game-bar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 100%; }
 
-/* Estilo común de los dos controles: sin fondo ni borde, solo texto e icono */
+/* Estilo común de los controles: sin fondo ni borde, solo texto e icono */
 .difficulty summary,
-.abandon {
+.icon-btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; border-radius: 10px;
   font-size: 14px; font-weight: 700; color: var(--fg);
@@ -12,7 +12,7 @@
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .difficulty summary:focus-visible,
-.abandon:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.icon-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* Desplegable de dificultad */
 .difficulty { position: relative; }
@@ -32,11 +32,14 @@
 .difficulty-panel dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .difficulty-panel dd { margin: 0; font-size: 15px; font-weight: 700; color: var(--gold); white-space: nowrap; }
 
-/* Botón de abandonar: solo icono */
-.abandon { width: 44px; padding: 0; }
-.abandon svg { width: 22px; height: 22px; color: var(--gold); filter: drop-shadow(0 1px 4px rgba(10,6,16,.8)); }
+/* Botones de solo icono (sonido, abandonar) */
+.icon-btn { width: 44px; padding: 0; }
+.icon-btn svg { width: 22px; height: 22px; color: var(--gold); filter: drop-shadow(0 1px 4px rgba(10,6,16,.8)); }
 
 @media (prefers-reduced-motion: reduce) {
   .difficulty summary svg { transition: none; }
   .difficulty-panel { animation: none; }
 }
+
+/* El botón de sonido va a la izquierda; el resto, a la derecha */
+.sound-toggle { margin-right: auto; }

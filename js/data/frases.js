@@ -102,3 +102,15 @@ export const FRASES = [
   "Has jugado con fuego. Ahora toca quemarse un poco.",
   "El reino entero te observa. Esperando tu caída.",
 ];
+
+// Frases de cierre que aparecen en el resumen de fin de partida.
+export const FRASES_FINALES = [
+  "Se acabó el tiempo. Que el reino recuerde tu nombre… para bien o para mal.",
+  "El último turno ha caído. Ahora, cuenta tus victorias.",
+  "Telón. Todo villano merece un final a su altura.",
+  "El reloj se ha detenido. ¿Has cumplido tu plan maestro?",
+  "Fin del cuento. Los héroes respiran… por ahora.",
+  "La partida termina, pero la ambición nunca descansa.",
+  "Se apagan las antorchas. Mañana habrá otro plan.",
+  "Has llegado al final. Lo que importa es cómo lo cuentes.",
+];

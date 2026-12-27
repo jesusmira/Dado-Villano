@@ -7,8 +7,10 @@
 @import url("./components/setup.css");
 @import url("./components/game-bar.css");
 @import url("./components/counter.css");
+@import url("./components/dice-stage.css");
 @import url("./components/play-panel.css");
 @import url("./components/button.css");
 @import url("./components/game-over.css");
 @import url("./components/fate-modal.css");
 @import url("./components/confirm-dialog.css");
+@import url("./components/fate-effects.css");

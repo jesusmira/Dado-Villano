@@ -7,6 +7,11 @@ export function el(html) {
   return tpl.content.firstElementChild;
 }
 
-/** true si el usuario ha pedido reducir animaciones en su sistema. */
-export const prefersReducedMotion = () =>
-  !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let reducedMotionQuery = null;
+
+/** true si el usuario ha pedido reducir animaciones en su sistema (se puede llamar en cada fotograma). */
+export function prefersReducedMotion() {
+  if (!window.matchMedia) return false;
+  reducedMotionQuery ??= window.matchMedia('(prefers-reduced-motion: reduce)');
+  return reducedMotionQuery.matches;
+}

@@ -1,13 +1,15 @@
-// Barra superior durante la partida: desplegable con la dificultad elegida (solo lectura)
-// y botón de abandonar con icono de salida.
+// Barra superior: botón de sonido (siempre), y durante la partida el desplegable con la
+// dificultad elegida (solo lectura) y el botón de abandonar con icono de salida.
 import { el } from '../utils/dom.js';
 import { TURN_MODES, FATE_MODES } from '../config.js';
 import { TEXTS } from '../data/texts.js';
 import { ICON_EXIT, ICON_CHEVRON } from './icons.js';
+import { createSoundToggle } from './SoundToggle.js';
 
 export function createGameBar({ onAbandon }) {
   const root = el(`
     <div class="game-bar">
+      <div data-slot="sound"></div>
       <details class="difficulty">
         <summary>${TEXTS.difficultySummary}${ICON_CHEVRON}</summary>
         <dl class="difficulty-panel">
@@ -15,10 +17,12 @@ export function createGameBar({ onAbandon }) {
           <div><dt>${TEXTS.fateLabel}</dt><dd data-detail="fate"></dd></div>
         </dl>
       </details>
-      <button type="button" class="abandon" aria-label="${TEXTS.abandonAria}" title="${TEXTS.abandonAria}">
+      <button type="button" class="icon-btn abandon" aria-label="${TEXTS.abandonAria}" title="${TEXTS.abandonAria}">
         ${ICON_EXIT}
       </button>
     </div>`);
+  root.querySelector('[data-slot="sound"]').replaceWith(createSoundToggle().el);
+
   const details = root.querySelector('.difficulty');
   const turnsDetail = root.querySelector('[data-detail="turns"]');
   const fateDetail = root.querySelector('[data-detail="fate"]');
